@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Reader V2 - Welcome</title>
+    <!-- Importing Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles and Variables - Consistent with other pages */
+        :root {
+            /* Warm Color Palette */
+            --color-background-start: #FCEBB6; /* Warm Cream */
+            --color-background-end: #F7D7B1;   /* Golden Peach */
+            --color-primary-accent: #E67E22;   /* Terracotta Accent for primary actions */
+            --color-secondary-accent: #F4A261; /* Soft Rose for links and secondary actions */
+            --color-text-dark: #333333;        /* Deep Cocoa for primary text */
+            --color-text-light: #FDFEFE;       /* Near White for contrast on dark backgrounds */
+            --color-form-bg: rgba(255, 255, 255, 0.2); /* Translucent white for glassmorphism */
+            --color-card-bg: rgba(255, 255, 255, 0.5); /* Semi-translucent for book cards */
+
+            /* Sizing & Spacing */
+            --border-radius-soft: 15px;
+            --shadow-subtle: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+            /* Typography */
+            --font-serif-elegant: 'Playfair Display', serif;
+            --font-sans-modern: 'Open Sans', sans-serif;
+        }
+
+        /* Basic CSS Reset */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans-modern);
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom right, var(--color-background-start), var(--color-background-end)); /* Warm gradient background */
+            flex-direction: column;
+        }
+
+        .welcome-container {
+            padding: 40px;
+            background: var(--color-card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius-soft);
+            box-shadow: var(--shadow-subtle);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: var(--font-serif-elegant);
+            font-size: 3em;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-family: var(--font-sans-modern);
+            font-size: 1.5em;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1em;
+            color: var(--color-text-dark);
+            margin-bottom: 20px;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--color-primary-accent);
+        }
+
+        .loading-dots span {
+            animation: dotFlashing 1s infinite alternate;
+            opacity: 0;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotFlashing {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <h1>Book Reader</h1>
+        <h2>Welcome to your next great read.</h2>
+        <p>Redirecting to the login page<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+
+    <script>
+        // Redirect to v2 login page after a short delay
+        setTimeout(function() {
+            window.location.href = 'html/login.html';
+        }, 3000); // Redirect after 3 seconds
+    </script>
+</body>
+</html>

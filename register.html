@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Reader V2 - Register</title>
+    <!-- Importing Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles and Variables - Consistent with other pages */
+        :root {
+            /* Warm Color Palette */
+            --color-background-start: #FCEBB6; /* Warm Cream */
+            --color-background-end: #F7D7B1;   /* Golden Peach */
+            --color-primary-accent: #E67E22;   /* Terracotta Accent for primary actions */
+            --color-secondary-accent: #F4A261; /* Soft Rose for links and secondary actions */
+            --color-text-dark: #333333;        /* Deep Cocoa for primary text */
+            --color-text-light: #FDFEFE;       /* Near White for contrast on dark backgrounds */
+            --color-form-bg: rgba(255, 255, 255, 0.2); /* Translucent white for glassmorphism */
+            --color-input-bg: rgba(255, 255, 255, 0.1); /* Lighter translucent for inputs */
+            --color-input-border: rgba(255, 255, 255, 0.3); /* Subtle input border */
+            --color-input-focus-border: var(--color-primary-accent); /* Accent for focus */
+
+            /* Sizing & Spacing */
+            --border-radius-soft: 15px;
+            --shadow-subtle: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.06); /* For inset effect */
+
+            /* Typography */
+            --font-serif-elegant: 'Playfair Display', serif;
+            --font-sans-modern: 'Open Sans', sans-serif;
+        }
+
+        /* Basic CSS Reset */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans-modern);
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom right, var(--color-background-start), var(--color-background-end)); /* Warm gradient background */
+        }
+
+        /* Container and Auth Form Styling */
+        .container {
+            width: 100%;
+            max-width: 400px; /* Adjust as needed for responsiveness */
+            padding: 20px;
+        }
+
+        .auth-form {
+            background: var(--color-form-bg); /* Translucent background */
+            backdrop-filter: blur(10px); /* Glassmorphism blur effect */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border */
+            border-radius: var(--border-radius-soft); /* Soft rounded corners */
+            box-shadow: var(--shadow-subtle); /* Soft drop shadow for depth */
+            padding: 40px 30px; /* Ample internal padding */
+            text-align: center;
+            width: 100%;
+        }
+
+        .auth-form h1 {
+            font-family: var(--font-serif-elegant);
+            font-size: 2.5em;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+
+        .auth-form h2 {
+            font-family: var(--font-sans-modern);
+            font-size: 1.5em;
+            color: var(--color-text-dark);
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        /* Input Field and Label Styling */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-text-dark);
+            font-family: var(--font-sans-modern);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--color-input-bg); /* Subtle transparent background */
+            border: 1px solid var(--color-input-border); /* Thin, subtle border */
+            border-radius: 8px; /* Slightly less rounded than form for distinction */
+            color: var(--color-text-dark);
+            font-family: var(--font-sans-modern);
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+            box-shadow: var(--shadow-inset); /* Inset effect for depth */
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-input-focus-border); /* Accent color on focus */
+            box-shadow: var(--shadow-inset), 0 0 0 3px rgba(230, 126, 34, 0.2); /* Subtle glow on focus */
+        }
+        
+        /* Button Styling */
+        .btn-primary {
+            width: 100%;
+            padding: 15px 20px;
+            background: linear-gradient(to right, var(--color-primary-accent), var(--color-secondary-accent)); /* Warm gradient background */
+            color: var(--color-text-light); /* Light text for contrast */
+            border: none;
+            border-radius: var(--border-radius-soft); /* Rounded corners */
+            font-family: var(--font-sans-modern);
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Lifted appearance */
+            transition: all 0.3s ease; /* Smooth transitions for hover */
+            margin-top: 10px; /* Space above button */
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to left, var(--color-primary-accent), var(--color-secondary-accent)); /* Slight gradient shift */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Reduced shadow for "pressed" effect */
+            transform: translateY(1px); /* Slight downward movement */
+        }
+
+        /* Link Styling */
+        .auth-form p {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: var(--color-text-dark);
+        }
+
+        .auth-form p a {
+            color: var(--color-secondary-accent); /* Warm accent color for links */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .auth-form p a:hover {
+            color: var(--color-primary-accent); /* Slightly darker accent on hover */
+            text-decoration: underline;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+           .auth-form {
+                padding: 30px 20px;
+            }
+
+           .auth-form h1 {
+                font-size: 2em;
+            }
+
+           .auth-form h2 {
+                font-size: 1.2em;
+                margin-bottom: 20px;
+            }
+
+           .form-group input {
+                padding: 10px 12px;
+            }
+
+           .btn-primary {
+                padding: 12px 15px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-form">
+            <h1>Book Reader</h1>
+            <h2>Create account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
